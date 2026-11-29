@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Antigravity CLI terminal window title hook: prints only the session/conversation title.
+
+source "$(dirname "${BASH_SOURCE[0]}")/lib/agy-title.sh"
+
+_agy_title=$(_agy_resolve_title "$(cat)")
+if [ -n "$_agy_title" ]; then
+  printf '%s' "$_agy_title"
+fi

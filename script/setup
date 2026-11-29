@@ -268,15 +268,15 @@ _setup_pnpm() {
     fi
 }
 
-# Set .statusLine in a CLI's settings.json without overwriting machine-local keys
+# Set a top-level key in a CLI's settings.json without overwriting machine-local keys
 # (permissions, model, trustedWorkspaces, etc.).
-# Usage: _configure_statusline <label> <settings_file> <statusLine JSON>
-_configure_statusline() {
-    local label="$1" settings_file="$2" status_line="$3"
+# Usage: _configure_cli_json <label> <settings_file> <key> <JSON value>
+_configure_cli_json() {
+    local label="$1" settings_file="$2" key="$3" val="$4"
     local tmp_file
 
     if ! command -v jq &>/dev/null; then
-        echo "⚠️  jq not found; skipping $label statusLine configuration."
+        echo "⚠️  jq not found; skipping $label $key configuration."
         return 0
     fi
 
@@ -285,12 +285,12 @@ _configure_statusline() {
         echo '{}' > "$settings_file"
     fi
     tmp_file=$(mktemp)
-    if jq --argjson sl "$status_line" '.statusLine = $sl' "$settings_file" > "$tmp_file"; then
+    if jq --arg k "$key" --argjson v "$val" '.[$k] = $v' "$settings_file" > "$tmp_file"; then
         mv "$tmp_file" "$settings_file"
-        echo "✅ Configured $label statusLine → $(jq -r '.command' <<<"$status_line")"
+        echo "✅ Configured $label $key → $(jq -r '.command' <<<"$val")"
     else
         rm -f "$tmp_file"
-        echo "⚠️  Failed to update $settings_file (invalid JSON?); skipping statusLine config."
+        echo "⚠️  Failed to update $settings_file (invalid JSON?); skipping $key config."
     fi
 }
 
@@ -309,7 +309,7 @@ _setup_claude_cli() {
         curl -fsSL https://claude.ai/install.sh | bash
     fi
 
-    _configure_statusline "Claude Code CLI" "$HOME/.claude/settings.json" \
+    _configure_cli_json "Claude Code CLI" "$HOME/.claude/settings.json" "statusLine" \
         '{"type": "command", "command": "bash ~/script/claude-statusline"}'
 }
 
@@ -328,8 +328,10 @@ _setup_antigravity_cli() {
         curl -fsSL https://antigravity.google/cli/install.sh | bash
     fi
 
-    _configure_statusline "Antigravity CLI" "$HOME/.gemini/antigravity-cli/settings.json" \
+    _configure_cli_json "Antigravity CLI" "$HOME/.gemini/antigravity-cli/settings.json" "statusLine" \
         '{"type": "command", "command": "bash ~/script/agy-statusline", "enabled": true}'
+    _configure_cli_json "Antigravity CLI" "$HOME/.gemini/antigravity-cli/settings.json" "title" \
+        '{"type": "command", "command": "bash ~/script/agy-title", "enabled": true}'
 }
 
 _setup_codex_statusline() {
