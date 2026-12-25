@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# The checks all my repositories share (hsin19/actions). CI runs this too.
+# Usage: script/check [--fix]
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+exec uvx --quiet --from "git+https://github.com/hsin19/actions@9958a7e0bc0fdb651f24c72d1802c6df66f02a5c" lint-repo "$@"
