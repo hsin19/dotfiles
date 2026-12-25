@@ -17,7 +17,6 @@ auto memory 只放沒有合適 repo 可寫的（含要走 MR 才能改的公司 
 ## Commit 與 PR
 
 - 我的 repo 和公司的 repo：一個段落做完、檢查過了，就自己開分支、commit、push、開 **draft** PR（GitLab 是 MR）到 `main`，不用先問，改動再小也一樣。我在 PR 上審查，後續修改推到同一個 PR。轉 ready、merge 等我說。
-- 有 `uat` 分支的 repo：我看過 PR、說要上 UAT，才把分支 merge 進 `uat` 推上去。
 - 別人的 repo（例如開源專案）：沒被要求就不 push、不開 PR。
 - 訊息用 `git ccc` 產生，要強調重點用 `git ccc "# 重點"`。有 staged 變更只提交 staged，沒有就 `git add -A`，所以工作目錄裡有別的改動時，先只 stage 這次的檔案。
 
