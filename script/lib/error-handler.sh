@@ -11,6 +11,6 @@ error_handler() {
 
 # Setup error handling
 setup_error_handling() {
-    set -eE  # -E ensures ERR trap is inherited
+    set -eE # -E ensures ERR trap is inherited
     trap 'error_handler ${LINENO} $?' ERR
 }

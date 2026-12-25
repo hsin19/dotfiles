@@ -118,9 +118,9 @@ main() {
             found { print }
         ')
         if [ -n "$msg_tail" ]; then
-            printf '%s\n\n%s\n' "$modified_msg" "$msg_tail" > "$commit_msg_file"
+            printf '%s\n\n%s\n' "$modified_msg" "$msg_tail" >"$commit_msg_file"
         else
-            printf '%s\n' "$modified_msg" > "$commit_msg_file"
+            printf '%s\n' "$modified_msg" >"$commit_msg_file"
         fi
     fi
 

@@ -29,8 +29,8 @@ _setup_prepare_commit_msg_hook() {
         echo "📦 Backed up existing prepare-commit-msg hook in $(basename "$repo_path")"
     else
         # Create new empty hook file with shebang
-        echo "#!/bin/bash" > "$hook_file"
-        echo "" >> "$hook_file"
+        echo "#!/bin/bash" >"$hook_file"
+        echo "" >>"$hook_file"
     fi
 
     # shellcheck disable=SC2016  # literal hook template; vars expand when the hook runs, not now
@@ -44,7 +44,7 @@ if [ -f "$EXTERNAL_SCRIPT" ] && [ -x "$EXTERNAL_SCRIPT" ]; then
     "$EXTERNAL_SCRIPT" "$@"
 fi
 # === DOTFILES HOOK END ==='
-    echo "$hook_content" >> "$hook_file"
+    echo "$hook_content" >>"$hook_file"
 
     # Make it executable
     chmod +x "$hook_file"
@@ -70,7 +70,7 @@ _remove_prepare_commit_msg_hook() {
         rm "$hook_file.bak"
 
         # remove file if only comments and empty lines remain
-        if [[ ! -s "$hook_file" ]] || ! grep -vE '^\s*$|^\s*#' "$hook_file" > /dev/null; then
+        if [[ ! -s "$hook_file" ]] || ! grep -vE '^\s*$|^\s*#' "$hook_file" >/dev/null; then
             rm "$hook_file"
             echo "🗑️ Removed empty prepare-commit-msg hook from $(basename "$repo_path")"
         else
@@ -124,7 +124,7 @@ main() {
                 ACTION="status"
                 shift 1
                 ;;
-            --help|-h)
+            --help | -h)
                 echo "Usage: $0 [--set|--unset|--status] [repo-path]"
                 echo "  --set      Install prepare-commit-msg hook (default)"
                 echo "  --unset    Remove prepare-commit-msg hook"

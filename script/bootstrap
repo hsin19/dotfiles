@@ -43,7 +43,7 @@ _install_git() {
         xcode-select --install 2>/dev/null || true
         echo "⏳ Please complete the Xcode CLT installation dialog, then press Enter..."
         if [[ -r /dev/tty ]]; then
-            read -r < /dev/tty
+            read -r </dev/tty
         fi
         if xcode-select -p &>/dev/null && command -v git &>/dev/null; then
             echo "✅ Git installed via Xcode CLT"
@@ -127,7 +127,7 @@ _handle_conflicts() {
         [ -z "$line" ] && continue
 
         case "$line" in
-            error:*|fatal:*|warning:*|hint:*|Please*|Aborting*|From*|Updating*|"* branch "*|"* -> "*)
+            error:* | fatal:* | warning:* | hint:* | Please* | Aborting* | From* | Updating* | "* branch "* | "* -> "*)
                 continue
                 ;;
         esac
@@ -146,7 +146,7 @@ _handle_conflicts() {
         mkdir -p "$(dirname "$dst")"
         mv -- "$src" "$dst"
         echo "ℹ️  Backed up: $line"
-    done <<< "$output"
+    done <<<"$output"
 
     if [ "$found" -eq 1 ]; then
         return 0
@@ -256,7 +256,7 @@ main() {
         # `curl -fsSL ... | bash` usage, where stdin is the pipe, not a terminal.
         if [[ -r /dev/tty ]]; then
             echo ""
-            read -p "Do you want to run the full setup script now? (y/N) " -n 1 -r < /dev/tty || true
+            read -p "Do you want to run the full setup script now? (y/N) " -n 1 -r </dev/tty || true
             echo ""
             if [[ ${REPLY:-} =~ ^[Yy]$ ]]; then
                 run_setup=true
