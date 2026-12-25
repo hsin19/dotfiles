@@ -20,7 +20,7 @@ _setup_prepare_commit_msg_hook() {
         fi
 
         # Check if existing file uses bash
-        if ! head -1 "$hook_file" | grep -q "bash"; then
+        if ! grep -q "bash" <<<"$(head -1 "$hook_file")"; then
             echo "⚠️  Warning: Existing hook doesn't use bash, may cause compatibility issues"
         fi
 
