@@ -18,6 +18,7 @@ auto memory 只放沒有合適 repo 可寫的（含要走 MR 才能改的公司 
 
 - 註解只寫 code 看不出來的：為什麼、限制、容易踩的坑。
 - 測試驗行為，不驗做法。修 bug 先寫測試，確認它在修好之前會失敗。
+- repo 有 `check:slim` 就每次改完跑它，開 PR 前再跑 `check`。
 - 改了行為，看它每一層上層的 `README.md` 要不要跟著改。
 
 ## Commit 與 PR

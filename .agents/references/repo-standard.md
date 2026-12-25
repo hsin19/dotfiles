@@ -4,8 +4,12 @@
 
 ## 每個 repo
 
-- **`check`** 不改檔案，跑的就是 CI 跑的全部；**`fix`** 修得了的都修。TypeScript 專案寫在 `package.json`，其他寫在 `Taskfile.yml`。新的檢查加進 `check`，不要只寫在 workflow 裡。
-- `check` 裡有 `lint-repo`，`fix` 裡有 `lint-repo --fix`。要裝 uv 和 Node.js。
+- 三個指令，TypeScript 專案寫在 `package.json`，其他寫在 `Taskfile.yml`：
+  - **`check:slim`** 每次改完跑：除了 E2E 的全部檢查，用 `run-checks`（也在 hsin19/actions）同時跑。30 秒內要跑完，超過時最後會警告，並列出最慢的幾項：先讓它變快，真的不行才移到 `check`。
+  - **`check`** 開 PR 前跑：`check:slim` 加上 E2E，就是 CI 跑的全部。沒有 E2E 的 repo，兩個一樣。
+  - **`fix`** 修得了的都修。只有它會改檔案。
+- 新的檢查加進 `check:slim`，不要只寫在 workflow 裡。會同時跑，所以不能去改別的檢查要讀的檔案；真的要改，就排在 `then` 前面先跑。
+- `check:slim` 裡有 `lint-repo`，`fix` 裡有 `lint-repo --fix`。要裝 uv 和 Node.js。
 - CI 的檢查都在 `.github/workflows/check.yml`。
 - Dependabot 每週一次，新版出來滿 7 天才升，同一類合成一個 PR。PR 的檢查驗不到的，放進名字以 `-manual` 結尾的群組，不會自動 merge。
 
@@ -20,5 +24,7 @@
 
 ## 改標準
 
-1. 在 hsin19/actions 改，merge 之後把 `v1` 移過去。
-2. 每個 repo 跑一次 `fix`、開 PR。還沒跑的 repo，`check` 會失敗。
+1. 在 hsin19/actions 改，merge 進 `main`。
+2. 每個 repo 把 `hsin19/actions@<commit>` 換成新的 commit、跑一次 `fix`、開 PR。還沒換的 repo 照舊版檢查，不會壞。
+
+指到 commit 而不是 `v1`：指到 tag 時，uvx 每次都要連 GitHub 問一次，多花一秒，沒網路就失敗。

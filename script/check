@@ -1,9 +1,11 @@
 #!/bin/bash
 
 # The checks all my repositories share (hsin19/actions). CI runs this too.
-# Usage: script/check [--fix]
+# Usage: script/check [--slim | --fix]
+# --slim is what other repositories call check:slim. There are no end-to-end tests here, so it changes nothing.
 
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-exec uvx --quiet --from "git+https://github.com/hsin19/actions@9958a7e0bc0fdb651f24c72d1802c6df66f02a5c" lint-repo "$@"
+[[ ${1:-} != --slim ]] || shift
+exec uvx --quiet --from "git+https://github.com/hsin19/actions@a119ddf9824147f6db498cb3df5611317d5ab302" lint-repo "$@"
