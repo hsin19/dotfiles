@@ -14,6 +14,12 @@ auto memory 只放沒有合適 repo 可寫的（含要走 MR 才能改的公司 
 
 同一個錯第二次出現，就改成會自己失敗的檢查（測試、lint、hook），並暫時改出錯的寫法，確認它真的擋得住。改成檢查後，刪掉 AGENTS.md、SKILL.md、memory 裡對應的文字；為什麼、怎麼改寫在失敗訊息裡。
 
+## 寫 code 與文件
+
+- 註解只寫 code 看不出來的：為什麼、限制、容易踩的坑。
+- 測試驗行為，不驗做法。修 bug 先寫測試，確認它在修好之前會失敗。
+- 改了行為，看它每一層上層的 `README.md` 要不要跟著改。
+
 ## Commit 與 PR
 
 - 我的 repo 和公司的 repo：一個段落做完、檢查過了，就自己開分支、commit、push、開 **draft** PR（GitLab 是 MR）到 `main`，不用先問，改動再小也一樣。我在 PR 上審查，後續修改推到同一個 PR。轉 ready、merge 等我說。
@@ -23,3 +29,4 @@ auto memory 只放沒有合適 repo 可寫的（含要走 MR 才能改的公司 
 ## 做這些事前先讀
 
 - 改 dotfiles（`$HOME` 底下的設定檔，或 `~/repos/github/hsin19/dotfiles`）：`~/.agents/references/dotfiles.md`
+- 開新的 repo，或改 repo 的 lint、排版、CI、共用設定檔：`~/.agents/references/repo-standard.md`
