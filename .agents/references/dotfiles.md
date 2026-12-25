@@ -2,7 +2,7 @@
 
 `$HOME` 是 bare repo `~/.dotfiles` 的 work tree。不要直接改 `$HOME` 底下被追蹤的檔案（包括 `~/.agents/` 裡的這些文件）：
 
-1. 改 `~/repos/github/hsin19/dotfiles`（hsin19/dotfiles 的一般 clone），`git ccc` commit 後 push `main`。
+1. 改 `~/repos/github/hsin19/dotfiles`（hsin19/dotfiles 的一般 clone），開 PR，等 merge 進 `main`。
 2. 確認本機乾淨：`git --git-dir=$HOME/.dotfiles --work-tree=$HOME -C $HOME status --short`，有改動 pull 會衝突。
 3. 拉回本機：`git --git-dir=$HOME/.dotfiles --work-tree=$HOME -C $HOME pull --ff-only origin main`。不要用 `dotfilesup`：它是 `~/script/bootstrap -y`，會連 brew 等整套 setup 一起跑。
 4. 讓設定生效（例：`exec zsh`、重載 app 設定）。

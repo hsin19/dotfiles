@@ -44,6 +44,7 @@ graph TB
 | [`setup-ubuntu`](./setup-ubuntu)     | 🐧 Ubuntu - installs apt packages and modern CLI tools                                    |
 | [`ai-commit`](./ai-commit)           | 🤖 AI-powered commit message generator                                                    |
 | [`setup-git-hook`](./setup-git-hook) | 🪝 Git hook installer for AI commits                                                      |
+| [`pre-push`](./pre-push)             | 🚧 Git hook for every repo - stops AI agents from pushing to `main`                       |
 | [`Brewfile`](./Brewfile)             | 📦 Homebrew packages (macOS only)                                                         |
 | [`lib/`](./lib)                      | 📚 Shared utilities and helper functions                                                  |
 

@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Git hook: pre-push, run in every repo (setup registers it in the global git config).
+# Agents reach main only through a draft PR/MR that the owner reviews. The owner's own pushes pass.
+
+set -euo pipefail
+
+# Set by Claude Code, Codex and Antigravity in the shells they run.
+if [ -z "${CLAUDECODE:-}${AI_AGENT:-}${CODEX_THREAD_ID:-}${ANTIGRAVITY_AGENT:-}" ]; then
+    exit 0
+fi
+
+blocked=""
+while read -r _ _ remote_ref remote_oid; do
+    case "$remote_ref" in
+        refs/heads/main | refs/heads/master) ;;
+        *) continue ;;
+    esac
+    # All zeros: the branch doesn't exist there yet, which is a new repo's first push.
+    if [[ "$remote_oid" =~ ^0+$ ]]; then
+        continue
+    fi
+    blocked="${remote_ref#refs/heads/}"
+done
+
+if [ -n "$blocked" ]; then
+    echo "❌ agent 不直接推 ${blocked}：開分支推上去，再開 draft PR/MR 到 ${blocked}，使用者審過才 merge。" >&2
+    echo "   不要用 --no-verify 繞過；真的要直接推，請使用者自己推。" >&2
+    exit 1
+fi

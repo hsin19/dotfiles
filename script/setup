@@ -55,6 +55,11 @@ _setup_git_identities() {
     git config --global alias.sss "!bash $HOME/script/setup-git-hook"
     echo "✅ Git aliases setup completed!"
 
+    # --- Git Hooks ---
+    # Registered in the config, so it runs next to a repo's own hooks (husky included). An older Git ignores it.
+    git config --global hook.agent-no-main.command "$HOME/script/pre-push"
+    git config --global hook.agent-no-main.event pre-push
+
     # --- Global Git Ignore ---
     echo "Setting up global Git ignore..."
     local global_gitignore="$HOME/.gitignore_global"
