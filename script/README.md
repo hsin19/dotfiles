@@ -45,6 +45,7 @@ graph TB
 | [`ai-commit`](./ai-commit)           | 🤖 AI-powered commit message generator                                                    |
 | [`setup-git-hook`](./setup-git-hook) | 🪝 Git hook installer for AI commits                                                      |
 | [`pre-push`](./pre-push)             | 🚧 Git hook for every repo - stops AI agents from pushing to `main`                       |
+| [`check`](./check)                   | ✅ Lints this repo, also in CI - `check --fix` repairs what it can                        |
 | [`Brewfile`](./Brewfile)             | 📦 Homebrew packages (macOS only)                                                         |
 | [`lib/`](./lib)                      | 📚 Shared utilities and helper functions                                                  |
 

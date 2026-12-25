@@ -23,7 +23,7 @@ _add_jira_ticket_to_commit() {
     local original_msg="$1"
     local jira_ticket
 
-    jira_ticket=$(_extract_jira_ticket);
+    jira_ticket=$(_extract_jira_ticket)
 
     if [ -n "$jira_ticket" ]; then
         if [[ $original_msg != *"$jira_ticket"* ]]; then
@@ -215,7 +215,7 @@ IMPORTANT: Output only the final commit message wrapped between the following ma
 - End marker: $marker_end
 Do not include any other text outside the markers.
 EOF
-)
+    )
 
     local prompt
     prompt=$(_build_commit_prompt "$wrapped_context" 0)
@@ -333,7 +333,7 @@ _generate_ai_commit_message() {
     # Try LLM services in priority order
     local ai_message
     local service
-    IFS=',' read -ra services <<< "$llm_priority"
+    IFS=',' read -ra services <<<"$llm_priority"
 
     for service in "${services[@]}"; do
         service=$(echo "$service" | xargs) # trim whitespace
@@ -469,7 +469,7 @@ generate_commit_message() {
         fi
     elif [ "$mode" = "cli" ] && [[ "$commit_message" =~ ^#.* ]]; then
         # CLI only: a message starting with # is an AI prompt, not the message.
-        local ai_prompt="${commit_message#\#}"  # Remove leading #
+        local ai_prompt="${commit_message#\#}" # Remove leading #
         echo "ℹ️  Using custom AI prompt: $ai_prompt" >&2
         if ! commit_message=$(_generate_ai_commit_message "$ai_prompt"); then
             echo "❌ AI generation failed, using fallback" >&2

@@ -128,7 +128,7 @@ _setup_git_identities() {
             if [ -f "$nuget_config" ]; then
                 echo "⚠️  $nuget_config already exists, skipping..."
             else
-                cat <<-EOF > "$nuget_config"
+                cat <<-EOF >"$nuget_config"
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
     <packageSources>
@@ -210,7 +210,7 @@ _setup_zsh() {
 _setup_node() {
     echo "Setting up Node.js (via fnm)..."
 
-    if ! command -v fnm &> /dev/null; then
+    if ! command -v fnm &>/dev/null; then
         echo "⚠️  fnm not found, cannot install Node.js. Skipping."
         return 1
     fi
@@ -237,11 +237,11 @@ _setup_pnpm() {
     echo "Setting up pnpm..."
 
     # pnpm is installed into the fnm-managed default Node, so load fnm's env.
-    if command -v fnm &> /dev/null; then
+    if command -v fnm &>/dev/null; then
         eval "$(fnm env)"
     fi
 
-    if ! command -v npm &> /dev/null; then
+    if ! command -v npm &>/dev/null; then
         echo "⚠️  npm not found (Node.js missing). Skipping."
         return 0
     fi
@@ -249,7 +249,7 @@ _setup_pnpm() {
     # Node.js 25+ no longer bundles corepack, so pnpm is a global npm install.
     # pnpm still runs the version each project pins in packageManager.
     # --allow-scripts lets its install script swap in the native binary.
-    if command -v pnpm &> /dev/null; then
+    if command -v pnpm &>/dev/null; then
         echo "✅ pnpm already installed ($(pnpm --version 2>/dev/null))"
     elif npm install --global --allow-scripts=pnpm pnpm@latest >/dev/null; then
         echo "✅ Installed pnpm $(pnpm --version 2>/dev/null)"
@@ -265,7 +265,7 @@ _setup_pnpm() {
     local comp_file="$comp_dir/pnpm-completion.zsh"
     # Verify the output really is a completion script (#compdef header), so
     # stray warnings don't get cached as a broken file.
-    if pnpm completion zsh > "$comp_file" 2>/dev/null && grep -q '#compdef' "$comp_file"; then
+    if pnpm completion zsh >"$comp_file" 2>/dev/null && grep -q '#compdef' "$comp_file"; then
         echo "✅ Generated pnpm zsh completion → $comp_file"
     else
         echo "⚠️  Failed to generate pnpm completion. Skipping."
@@ -287,10 +287,10 @@ _configure_cli_json() {
 
     mkdir -p "$(dirname "$settings_file")"
     if [ ! -f "$settings_file" ]; then
-        echo '{}' > "$settings_file"
+        echo '{}' >"$settings_file"
     fi
     tmp_file=$(mktemp)
-    if jq --arg k "$key" --argjson v "$val" '.[$k] = $v' "$settings_file" > "$tmp_file"; then
+    if jq --arg k "$key" --argjson v "$val" '.[$k] = $v' "$settings_file" >"$tmp_file"; then
         mv "$tmp_file" "$settings_file"
         echo "✅ Configured $label $key → $(jq -r '.command' <<<"$val")"
     else
@@ -349,7 +349,7 @@ _setup_codex_statusline() {
 
     mkdir -p "$(dirname "$settings_file")"
     if [ ! -f "$settings_file" ]; then
-        printf '%s\n' '[tui]' "$status_line" 'status_line_use_colors = true' > "$settings_file"
+        printf '%s\n' '[tui]' "$status_line" 'status_line_use_colors = true' >"$settings_file"
     elif grep -qE '^[[:space:]]*\[tui\][[:space:]]*(#.*)?$' "$settings_file"; then
         tmp_file=$(mktemp)
         # Replace only values owned by this setup while preserving all other TOML
@@ -365,10 +365,10 @@ _setup_codex_statusline() {
             in_tui && /^[[:space:]]*\[/ { in_tui = 0 }
             in_tui && /^[[:space:]]*(status_line|status_line_use_colors)[[:space:]]*=/ { next }
             { print }
-        ' "$settings_file" > "$tmp_file"
+        ' "$settings_file" >"$tmp_file"
         mv "$tmp_file" "$settings_file"
     else
-        printf '\n[tui]\n%s\nstatus_line_use_colors = true\n' "$status_line" >> "$settings_file"
+        printf '\n[tui]\n%s\nstatus_line_use_colors = true\n' "$status_line" >>"$settings_file"
     fi
 
     echo "✅ Configured Codex CLI native status line → $settings_file"

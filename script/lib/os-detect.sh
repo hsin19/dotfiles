@@ -16,6 +16,7 @@ _ensure_os_detected() {
         if [ -f /etc/os-release ]; then
             # Use subshell to avoid polluting current shell with os-release vars
             _CACHED_OS=$(
+                # shellcheck source=/dev/null
                 . /etc/os-release
                 if [[ "${ID:-}" == "ubuntu" ]] || [[ "${ID_LIKE:-}" == *"ubuntu"* ]]; then
                     echo "ubuntu"

@@ -93,7 +93,7 @@ main() {
     # Parse command line arguments
     while [[ $# -gt 0 ]]; do
         case $1 in
-            --help|-h)
+            --help | -h)
                 _show_usage
                 exit 0
                 ;;
@@ -156,7 +156,7 @@ main() {
                     current_paragraph="$line"
                 fi
             fi
-        done <<< "$processed_message"
+        done <<<"$processed_message"
 
         # Don't forget the last paragraph
         if [ -n "$current_paragraph" ]; then

@@ -7,7 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/agy-title.sh"
 _agy_input=$(cat)
 _agy_title=$(_agy_resolve_title "$_agy_input")
 if [ -n "$_agy_title" ]; then
-  _agy_input=$(printf '%s' "$_agy_input" | jq -c --arg t "$_agy_title" '. + {conversation_title: $t}')
+    _agy_input=$(printf '%s' "$_agy_input" | jq -c --arg t "$_agy_title" '. + {conversation_title: $t}')
 fi
 
 # Quota buckets -> S (short/session) and W (weekly). Prefer buckets matching the
