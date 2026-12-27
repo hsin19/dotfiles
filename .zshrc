@@ -35,6 +35,15 @@ if [[ -d "$HOME/.dotnet" ]]; then
   export PATH="$PATH:$HOME/.dotnet:$HOME/.dotnet/tools"
 fi
 
+# Rust. Homebrew leaves rustup unlinked because it conflicts with its rust
+# formula, and `cargo install` puts programs in ~/.cargo/bin.
+for _dir in "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/rustup/bin" "$HOME/.cargo/bin"; do
+  if [[ -d "$_dir" ]] && [[ ":$PATH:" != *":$_dir:"* ]]; then
+    export PATH="$_dir:$PATH"
+  fi
+done
+unset _dir
+
 # ------------------------------------------------------------------------------
 # Modern CLI Tools Initialization (fnm, uv, zoxide)
 # ------------------------------------------------------------------------------

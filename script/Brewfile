@@ -18,6 +18,8 @@ brew "git"
 brew "go-task"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Rust toolchain installer
+brew "rustup"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Internet file retriever
