@@ -18,7 +18,7 @@ load_env() {
                 echo "⚠️  $env_file is group/other-readable (mode $perms); could not chmod 600" >&2
             fi
         fi
-        # shellcheck disable=SC1090
+        # shellcheck disable=SC1090 # .env is not in the repository, so ShellCheck cannot follow it.
         source "$env_file"
     fi
 }

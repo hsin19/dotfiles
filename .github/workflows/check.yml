@@ -20,11 +20,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: false # There is no uv.lock here to cache by.
-
-      # A new check goes in script/check, not here, so that a laptop and CI run the same.
-      - name: script/check
-        run: script/check
+      # All the checks there are here. On a laptop, `.github/repolint check` runs the same commit.
+      - name: repolint
+        uses: hsin19/repolint@68bd3fd34a01ebdacfe2ba5a4e848acf7b047b95 # v0.2.0
