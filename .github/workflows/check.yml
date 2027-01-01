@@ -22,4 +22,4 @@ jobs:
 
       # All the checks there are here. On a laptop, `.github/repolint check` runs the same commit.
       - name: repolint
-        uses: hsin19/repolint@68bd3fd34a01ebdacfe2ba5a4e848acf7b047b95 # v0.2.0
+        uses: hsin19/repolint@977282ef8a00c10b576629759ecede7eb22a5297 # v0.4.0

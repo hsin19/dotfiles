@@ -1,1 +1,3 @@
 extend = "hsin19"
+# 中文的都是給我自己的 agent 看的規則
+ignore = ["non-english-text"]
